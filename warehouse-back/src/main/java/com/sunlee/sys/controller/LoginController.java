@@ -16,6 +16,7 @@ import com.sunlee.sys.service.IUserService;
 import com.sunlee.sys.vo.UserVo;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -79,10 +80,14 @@ public class LoginController {
     @Autowired
     private IUserService userService;
 
+    /** 是否启用登录验证码，默认开启；本地开发可通过 captcha.enabled=false 关闭 */
+    @Value("${captcha.enabled:true}")
+    private boolean captchaEnabled;
+
     @RequestMapping("login")
     public ResultObj login(UserVo userVo, String code, HttpSession session, String captchaId, HttpServletResponse response, String platform) {
-        boolean codeValid = false;
-        if (code != null) {
+        boolean codeValid = !captchaEnabled;
+        if (captchaEnabled && code != null) {
             // 验证码只能来自服务端 session，禁止客户端直接传递验证码值参与比对
             String sessionKey;
             if (captchaId != null && !captchaId.isEmpty()) {

@@ -28,3 +28,7 @@ mybatis-plus:
 # 开发端口
 server:
   port: 8899
+
+# 登录验证码开关：本地开发可关闭，生产环境请保持 true 或不配置
+captcha:
+  enabled: false

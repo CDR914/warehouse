@@ -46,7 +46,7 @@
             class="login-input"
           />
         </el-form-item>
-        <el-form-item prop="code" class="animate-item-3">
+        <el-form-item v-if="false" prop="code" class="animate-item-3">
           <div class="captcha-row">
             <el-input
               v-model="form.code"
@@ -106,7 +106,7 @@ const form = ref({
 const rules = {
   loginname: [{ required: true, message: '请输入用户名', trigger: 'blur' }],
   pwd: [{ required: true, message: '请输入密码', trigger: 'blur' }],
-  code: [{ required: true, message: '请输入验证码', trigger: 'blur' }]
+  code: []
 }
 
 const refreshCaptcha = async () => {
